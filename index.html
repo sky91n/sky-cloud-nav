@@ -134,6 +134,39 @@
     <span>四座云岛，一键抵达</span>
   </footer>
 
+  <div class="notice-overlay" id="noticeOverlay">
+    <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc">
+      <span class="notice-badge" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 4 29 27H3L16 4Z"/>
+          <path d="M16 12v7M16 23h.01"/>
+        </svg>
+      </span>
+      <h2 id="noticeTitle">不建议使用</h2>
+      <p class="notice-desc" id="noticeDesc">请使用其他框架</p>
+      <button class="notice-btn" id="noticeClose" type="button">我知道了</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const overlay = document.getElementById("noticeOverlay");
+      const closeBtn = document.getElementById("noticeClose");
+      const closeNotice = () => {
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+      };
+      document.body.style.overflow = "hidden";
+      closeBtn.addEventListener("click", closeNotice);
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) closeNotice();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !overlay.hidden) closeNotice();
+      });
+      closeBtn.focus();
+    })();
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
